@@ -56,7 +56,7 @@ export async function getArticle(slug: string): Promise<Article | null> {
 }
 
 export function stripHtml(html: string): string {
-  return decodeEntities(html.replace(/<[^>]*>/g, "")).trim();
+  return decodeEntities(html.replace(/<[^>]*(?:>|$)/g, "")).trim();
 }
 
 const ENTITIES: Record<string, string> = {

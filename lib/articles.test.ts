@@ -45,6 +45,10 @@ describe("stripHtml", () => {
     expect(stripHtml("&amp;lt; &nope; &#99999999;")).toBe("&lt; &nope; &#99999999;");
   });
 
+  it("removes a tag that is never closed", () => {
+    expect(stripHtml("Hello <script src=x")).toBe("Hello");
+  });
+
   it("trims surrounding whitespace", () => {
     expect(stripHtml("   <p>hi</p>   ")).toBe("hi");
   });
