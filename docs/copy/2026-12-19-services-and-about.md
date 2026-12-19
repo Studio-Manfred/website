@@ -230,9 +230,11 @@ First coffee's on us.
 
 ## Who's Manfred?
 
-Jens. Sort of.
+Moa is. So is Selma. And Markus. And Jens.
 
-Manfred is Jens's middle name. When Jens Wedin, Håkan Appelgren and David Cederblad started the company in 2023, it was Jens who had to put a name on it. So Jens did. The middle one.
+It started as a middle name. Jens's, to be exact. Jens Wedin, Håkan Appelgren and David Cederblad founded the company in 2023, and it had to be called something.
+
+But a name doesn't do much on its own. People do. Moa gets your customers talking. Selma makes the thing they'll use. Markus tests if it works. Jens helps the people in charge of it all. That's Manfred. It's less of a name and more of a thing we do.
 
 And the studio? That part is a bit of a fib. We're not a studio that takes a brief, names a fixed price and comes back with a finished thing. We're consultants. We come to you, sit with your team and do the work together.
 
