@@ -22,6 +22,11 @@ const ROUTES = [
   "/join-us",
   "/privacy-policy",
   "/group",
+  "/services",
+  "/services/customer-research",
+  "/services/product-ux-service-design",
+  "/services/design-leadership",
+  "/about",
 ] as const;
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];

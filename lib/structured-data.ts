@@ -1,5 +1,6 @@
 import { articleDescription, articleLang, type Article } from "./articles";
 import { contact } from "./contact";
+import type { CopyPageContent } from "./copy-page";
 import type { Course } from "./courses";
 import { SITE_URL } from "./seo";
 import { TEAM } from "./team";
@@ -44,6 +45,17 @@ export function articleData(article: Article) {
     ...(article.image ? { image: article.image } : {}),
     ...(article.author !== "Unknown" ? { author: { "@type": "Person", name: article.author } } : {}),
     publisher: organization,
+  };
+}
+
+export function serviceData(page: CopyPageContent) {
+  return {
+    ...context,
+    "@type": "Service",
+    name: page.name,
+    description: page.description,
+    url: `${SITE_URL}${page.path}`,
+    provider: organization,
   };
 }
 

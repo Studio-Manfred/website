@@ -44,6 +44,8 @@ export interface SectionProps {
   background?: keyof typeof BACKGROUND_CLASS;
   /** Centred content max-width: narrow=720, default=960, wide=1200 px. */
   width?: LayoutWidth;
+  /** Drop the DS Container's own side padding (up to 32 px), so `wide` content lines up with the nav row. */
+  flush?: boolean;
   /** Vertical padding preset. */
   padding?: keyof typeof PADDING_CLASS;
   /** Inline content alignment (passed through to the Container). */
@@ -63,6 +65,7 @@ export function Section({
   as = "section",
   background = "transparent",
   width = "default",
+  flush = false,
   padding = "default",
   align = "left",
   className,
@@ -87,6 +90,7 @@ export function Section({
     <OuterTag id={id} tabIndex={tabIndex} className={outerClass} style={style}>
       <Container
         as="div"
+        padded={!flush}
         className={innerClass || undefined}
         style={{ maxWidth: `${WIDTH_PX[width]}px` }}
       >

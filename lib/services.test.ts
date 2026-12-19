@@ -1,0 +1,50 @@
+import { existsSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { about } from "./about";
+import type { CopyPageContent } from "./copy-page";
+import { services } from "./services";
+
+const all: CopyPageContent[] = [...services, about];
+const text = (page: CopyPageContent) => JSON.stringify(page);
+
+describe("service and about pages", () => {
+  it("has the three services at their addresses, and About", () => {
+    expect(all.map((p) => p.path)).toEqual([
+      "/services/customer-research",
+      "/services/product-ux-service-design",
+      "/services/design-leadership",
+      "/about",
+    ]);
+  });
+
+  it("says in plain words what Manfred is and where, on every page", () => {
+    for (const page of all) {
+      expect(text(page), page.path).toMatch(/Studio Manfred/);
+      expect(text(page), page.path).toMatch(/consultants/);
+      expect(text(page), page.path).toMatch(/Stockholm/);
+    }
+  });
+
+  it("keeps the descriptions short enough for a search result", () => {
+    for (const page of all) expect(page.description.length, page.path).toBeLessThanOrEqual(165);
+  });
+
+  it("only links to pages that exist", () => {
+    const links = all.flatMap((p) => [...text(p).matchAll(/\]\((\/[^)]+)\)/g)].map((m) => m[1]));
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links.filter((l) => !l.startsWith("/writing/"))) {
+      expect(
+        existsSync(`app${link}/page.tsx`) || services.some((s) => s.path === link),
+        link,
+      ).toBe(true);
+    }
+  });
+
+  it("uses no word the brand guide bans", () => {
+    for (const page of all) {
+      expect(text(page), page.path).not.toMatch(
+        /\b(transform|empower|leverage|unlock|supercharge|drives?|driving|deliver|cutting-edge|world-class|innovative|best-in-class|passionate|click here)\b/i,
+      );
+    }
+  });
+});

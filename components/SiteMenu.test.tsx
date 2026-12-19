@@ -24,13 +24,15 @@ const titles = (nav: HTMLElement) =>
     .map((link) => link.getAttribute("href"));
 
 describe("SiteMenu links", () => {
-  it("shows Home, Writing, Training & Courses and Cases on a page that is none of them", async () => {
+  it("shows every link on a page that is none of them", async () => {
     const nav = await openAt("/join-us");
     expect(titles(nav)).toEqual([
       "/",
+      "/services",
       "/writing",
       "/training-and-courses",
       "/cases",
+      "/about",
     ]);
     expect(within(nav).getByText("Back to start.")).toBeInTheDocument();
     expect(
@@ -40,34 +42,42 @@ describe("SiteMenu links", () => {
 
   it("hides the link to the page you are on", async () => {
     expect(titles(await openAt("/"))).toEqual([
+      "/services",
       "/writing",
       "/training-and-courses",
       "/cases",
+      "/about",
     ]);
   });
 
   it("hides Writing on the writing list", async () => {
     expect(titles(await openAt("/writing"))).toEqual([
       "/",
+      "/services",
       "/training-and-courses",
       "/cases",
+      "/about",
     ]);
   });
 
   it("hides Cases on the cases list", async () => {
     expect(titles(await openAt("/cases"))).toEqual([
       "/",
+      "/services",
       "/writing",
       "/training-and-courses",
+      "/about",
     ]);
   });
 
   it("keeps Writing on an article, so you can get back to the list", async () => {
     expect(titles(await openAt("/writing/hello-world"))).toEqual([
       "/",
+      "/services",
       "/writing",
       "/training-and-courses",
       "/cases",
+      "/about",
     ]);
   });
 });
@@ -188,7 +198,7 @@ describe("SiteMenu content reveal", () => {
   it("lets each row fade in after the panel, in order", async () => {
     const nav = await openAt("/join-us");
     const rows = within(nav).getAllByRole("listitem");
-    expect(rows).toHaveLength(4);
+    expect(rows).toHaveLength(6);
     rows.forEach((row, i) => {
       expect(row).toHaveClass("menu-reveal");
       expect(index(row)).toBe(String(i));

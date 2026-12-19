@@ -4,7 +4,8 @@ const SITE = "https://studiomanfred.com";
 
 const pages = [
   "/", "/writing", "/writing/hello-world", "/training-and-courses", "/training-and-courses/designops",
-  "/cases", "/cases/example-case", "/cases/ai-activities-triple-diamond", "/group", "/join-us", "/privacy-policy",
+  "/cases", "/cases/example-case", "/cases/ai-activities-triple-diamond", "/group", "/join-us",
+  "/services", "/services/customer-research", "/services/product-ux-service-design", "/services/design-leadership", "/about", "/privacy-policy",
 ];
 
 test("every public page has its own title, description and canonical", async ({ request }) => {
@@ -35,7 +36,7 @@ test("robots.txt and sitemap.xml are served", async ({ request }) => {
   expect(await sitemap.text()).toContain(`<loc>${SITE}/writing/hello-world</loc>`);
 });
 
-for (const [path, type] of [["/", "Organization"], ["/writing/hello-world", "Article"], ["/training-and-courses/designops", "Course"]]) {
+for (const [path, type] of [["/", "Organization"], ["/writing/hello-world", "Article"], ["/training-and-courses/designops", "Course"], ["/services/customer-research", "Service"], ["/about", "Organization"]]) {
   test(`${path} has ${type} structured data`, async ({ page }) => {
     await page.goto(path);
     const raw = await page.locator('script[type="application/ld+json"]').first().textContent();

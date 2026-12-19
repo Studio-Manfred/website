@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Article } from "./articles";
 import { courses } from "./courses";
-import { articleData, courseData, organizationData } from "./structured-data";
+import { services } from "./services";
+import { articleData, courseData, organizationData, serviceData } from "./structured-data";
 import { TEAM } from "./team";
 
 const article: Article = {
@@ -63,5 +64,16 @@ describe("courseData", () => {
 
   it("names IHM as the provider of the course IHM holds", () => {
     expect(bySlug("cx-management").provider).toMatchObject({ name: "IHM Business School" });
+  });
+});
+
+describe("serviceData", () => {
+  it("describes the service and who provides it", () => {
+    expect(serviceData(services[0])).toMatchObject({
+      "@type": "Service",
+      name: "Customer research",
+      url: "https://studiomanfred.com/services/customer-research",
+      provider: { name: "Studio Manfred" },
+    });
   });
 });
