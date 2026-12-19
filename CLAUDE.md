@@ -139,6 +139,10 @@ The hero wordmark draws itself, then the headline and the button rise.
 - Source and voice: the manifesto in [docs/copy/manifest.md](docs/copy/manifest.md). Manfred are consultants, not a studio with fixed prices. `lib/services.test.ts` fails on words the brand guide bans.
 - These pages use `<Section width="wide" flush>`: `flush` drops the DS `Container`'s own side padding, so the text lines up with the logo in the nav row (`e2e/copy-pages.spec.ts` measures it). `background="cream"` has no effect: `--color-cream` is not defined anywhere.
 
+### Fonts (2026-12-19)
+
+The DS stylesheet holds 12 Host Grotesk files as text (940 KB), which blocked the first paint. `postcss.config.mjs` drops every `@font-face` with a `data:` URL, and `app/layout.tsx` loads the same font with `next/font/google` (downloaded at build time, served from our domain). The font name must stay "Host Grotesk": the DS tokens and the Marquee canvas use it. `e2e/fonts.spec.ts` guards this. Remove the PostCSS step once the DS ships its fonts as files.
+
 ### Search metadata (2026-12-19)
 
 - Every public page sets its metadata with `pageMetadata({ title, description, path })` from [lib/seo.ts](lib/seo.ts); courses use `courseMetadata(slug)`. It sets an absolute canonical, because `manfred-website.vercel.app` serves the same site. Do not put a canonical in `app/layout.tsx`: every page without its own would inherit it.

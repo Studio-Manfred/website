@@ -8,6 +8,7 @@ version-tag releases, so dates below correspond to production deploys of `main`.
 
 ### Fixed
 
+- **Speed**: pages show up much faster, most of all on a phone. The font is now small separate files; before, 12 whole font files came inside the stylesheet.
 - **Sitemap**: article dates have a time zone, so Google Search Console no longer reports them as invalid.
 - **Writing**: article summaries show `&` and quotes as normal characters instead of codes such as `&amp;`. Swedish articles are marked as Swedish, so screen readers use the right voice.
 - **Redirects**: the old `/news` links redirect permanently (308), so search engines move to the new addresses.
