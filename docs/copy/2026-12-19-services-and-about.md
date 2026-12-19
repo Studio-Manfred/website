@@ -8,7 +8,7 @@
 
 Or do you have a really good hunch?
 
-Studio Manfred does customer research for product teams. We talk to your customers, watch them use your product, and help your team decide what to build next. We're a small, senior studio in Stockholm.
+Studio Manfred does customer research for product teams. We talk to your customers, watch them use your product, and help your team decide what to build next. We're senior consultants, based in Stockholm.
 
 Most products and services will never be used or bought. Why build something nobody wants?
 
@@ -33,7 +33,7 @@ Sound familiar? Good. That's most companies.
 
 **Numbers?** Those too. Data tells you what happens. Talking to people tells you why. You want both.
 
-**Teaching your team to do it?** Even better. Then you don't need us.
+**Teaching your team to do it?** Even better. We do it together, and you learn while we work. Then you don't need us.
 
 ## What you get
 
@@ -58,6 +58,9 @@ Both, if you can. Start with the question, then pick the method. Not the other w
 **We already have a researcher. Do we still need you?**
 Maybe not. But a sparring partner, or an extra pair of hands when it gets busy, can be nice.
 
+**Can't AI do the research?**
+Some of it. It's good at sorting through a pile of notes. It has never met your customers. We use it as a tool, and a person decides what it means.
+
 **Can you train our team?**
 Yep. We run a course in [product discovery](/training-and-courses/product-discovery), and we do custom training.
 
@@ -79,7 +82,7 @@ Tell us about it. We'll tell you how we'd find out.
 
 Yep. We have a few.
 
-Studio Manfred has senior product, UX and service designers who join your team and do the work. From the first messy sketch to the thing your customers use. We're based in Stockholm.
+Studio Manfred has senior product, UX and service designers who join your team and do the work. From the first messy sketch to the thing your customers use. We're consultants, based in Stockholm.
 
 [Get in touch]
 
@@ -106,6 +109,8 @@ Studio Manfred has senior product, UX and service designers who join your team a
 
 We join your team. Your stand-ups, your tools, your Slack. No big reveal after six weeks.
 
+We take small steps that actually happen. A prototype, a fix that's live, a conversation that moved someone. They beat the big plan that never lands.
+
 We show work early, when it's still ugly. That's when it's cheap to change.
 
 We've worked in product teams, messy scale-ups, suit-heavy orgs, and everything in between. We'll manage yours.
@@ -125,8 +130,11 @@ We've worked with Trygg-Hansa, Fishbrain and Boka Direkt, among others.
 **What's the difference between product, UX and service design?**
 UX is how it works for the person using it. Product design is UX plus what to build and why. Service design is everything around it, also the parts with no screen. In real life they overlap. A lot.
 
-**Do you do whole projects, or do you join teams?**
-Mostly we join teams, often for a longer time. Got a project? Tell us about it.
+**Do you do fixed-price projects?**
+Nope. We're consultants. You pay for our time, and we spend it with your team. You rarely know on day one what the right thing to build is. A fixed price pretends you do.
+
+**Do you use AI?**
+Every day. It's a tool, and someone has to steer it. We use it to try more ideas, faster. Not to skip the thinking.
 
 **Do you build it too?**
 We design, prototype and work side by side with your developers. They build it.
@@ -149,7 +157,7 @@ Show us. Ugly is fine.
 
 Often nobody.
 
-Studio Manfred helps companies with design and product leadership. We step in as interim design leads, coach the leaders you have, and help design teams work better. We're based in Stockholm.
+Studio Manfred helps companies with design and product leadership. We step in as interim design leads, coach the leaders you have, and help design teams work better. We're consultants, based in Stockholm.
 
 Just when you need it. Not longer.
 
@@ -174,6 +182,14 @@ Just when you need it. Not longer.
 
 **Training?** That too. We run open classes in [design leadership](/training-and-courses/design-leadership) and [DesignOps](/training-and-courses/designops), or we come to you.
 
+## How we lead
+
+By doing the work. Close enough to know what Tuesday looks like for your team. Not from a distance, with a title and a slide deck.
+
+We listen first. Then we ask the question nobody wants to ask. Nicely.
+
+Is the organisation not quite ready? It never is. We start anyway, with something small, and stay when it gets slow and difficult.
+
 ## What we've done
 
 **Mentimeter.** Interim Design Director. Design foundations, a design system, content and accessibility, and one design language for the whole company.
@@ -192,6 +208,9 @@ The same job as a permanent one. Leads the designers, sets direction, sits in th
 **How long do you stay?**
 Until you don't need us. That's sort of the point.
 
+**Can you help us get going with AI?**
+Yep. AI needs a driver. We put as much work into the people who'll steer it as into the tools, and we use the tools ourselves, so we know what we're talking about.
+
 **Is coaching only for managers?**
 Nope. If people look to you for direction, you're leading. The title can come later.
 
@@ -206,26 +225,54 @@ First coffee's on us.
 # About
 
 **Address:** /about
-**Page title:** About Studio Manfred — design and research studio in Stockholm
-**Description:** Studio Manfred is a small design consultancy in Stockholm, started in 2023. Senior people in customer research, product design and design leadership.
+**Page title:** About Studio Manfred — design and research consultants in Stockholm
+**Description:** Studio Manfred is a small team of senior consultants in Stockholm. We work with customer research, product design and design leadership, and we learn by doing.
 
 ## Who's Manfred?
 
-Good question. There isn't one. Well, sort of.
+Jens. Sort of.
 
-Manfred is Jens's middle name. Jens Wedin started Studio Manfred in 2023, together with Håkan Appelgren and David Cederblad.
+Manfred is Jens's middle name. When Jens Wedin, Håkan Appelgren and David Cederblad started the company in 2023, it was Jens who had to put a name on it. So Jens did. The middle one.
 
-The plain version: Studio Manfred is a small design consultancy in Stockholm, Sweden. We help product companies with customer research, product, UX and service design, and design leadership. We also run courses.
+And the studio? That part is a bit of a fib. We're not a studio that takes a brief, names a fixed price and comes back with a finished thing. We're consultants. We come to you, sit with your team and do the work together.
 
-## Why we do this
+The plain version: Studio Manfred is a small team of senior consultants in Stockholm, Sweden. We help companies with customer research, product, UX and service design, and design leadership. We also run courses.
 
-Too many products are built on a guess. A confident guess, with a roadmap.
+## We do
 
-We want to make the product world more customer driven. That means talking to people before building things for them. It's not complicated. It's just easy to skip.
+That's our whole manifesto, really. Two words. Here's the longer one.
+
+Right now, speed gets the applause. Building the right thing doesn't. There's new tech every day, and a lot of companies feel they can't keep up.
+
+We believe in doing. Not just talking. We show, and you learn, while we do it together. Change happens one person at a time.
+
+### Small steps that actually happen
+
+We'd rather take a small step that happens than make a big plan that never lands. So we start, even when the organisation isn't quite ready. We test, show and teach while we build.
+
+What counts is something real. A prototype. An improvement that's live. A conversation that moved someone.
+
+And when it gets slow and difficult? We're still there.
+
+### AI needs a driver
+
+AI is a tool. Not the answer, and not something you buy because it's cool.
+
+More data and more speed don't help if you're heading the wrong way. So we put as much work into the people who steer as into the tech. And we use the tools ourselves, so we know what we're talking about.
+
+### Leading by craft
+
+We know our craft. We stay close enough to understand your everyday, and we're brave enough to question it. Humble enough to listen, too.
+
+Leaders who lose touch with the real work lose people's trust. Everyone notices. So we lead by doing, all the way up to the management team.
+
+### The whole picture
+
+Business, design, tech, research, market, legal, security. You need all of them to make something that works for customers, for the company and for the people who work there. Our jobs are in design, research and leadership. Our heads are in all of it.
 
 ## What we're like
 
-**Small.** Four of us. The people you meet are the people who do the work.
+**Doers, makers, thinkers, builders.** Four of us. The people you meet are the people who do the work.
 
 **Senior.** We've been in product teams, messy scale-ups and suit-heavy orgs. Not much surprises us any more.
 
