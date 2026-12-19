@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FadeIn } from "@/components/FadeIn";
 import { Section } from "@/components/Section";
-import type { Article } from "@/lib/articles";
+import { articleLang, type Article } from "@/lib/articles";
 
 interface ArticleBodyProps {
   article: Article;
@@ -26,6 +26,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
       <FadeIn>
         {articleHtml ? (
           <div
+            lang={articleLang(article)}
             className="article-body manfred-prose manfred-prose--on-brand"
             {...articleHtml}
           />

@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PageNav } from "@/components/PageNav";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/Section";
+import { pageMetadata } from "@/lib/seo";
 import { fontSize } from "@/lib/typography";
 import { capabilities, cases, partners, pillars } from "@/lib/group";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Group — SeventyOne, Manfred & Mather",
   description:
     "Three distinct companies, united by a purpose and shared values. A collective of senior consultants: our power is our independence; our strength is our collaboration.",
-};
+  path: "/group",
+});
 
 const sectionTitleClass =
   "font-extrabold leading-[var(--line-height-tight)] tracking-[var(--letter-spacing-tight)] mb-10";

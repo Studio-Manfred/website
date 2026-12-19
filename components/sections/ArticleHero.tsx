@@ -2,7 +2,7 @@ import Image from "next/image";
 import { FadeIn } from "@/components/FadeIn";
 import { Section } from "@/components/Section";
 import { ArticleMeta } from "@/components/sections/ArticleMeta";
-import type { Article } from "@/lib/articles";
+import { articleLang, type Article } from "@/lib/articles";
 import { fontSize } from "@/lib/typography";
 
 interface ArticleHeroProps {
@@ -15,6 +15,7 @@ export function ArticleHero({ article }: ArticleHeroProps) {
       <FadeIn>
         <ArticleMeta article={article} />
         <h1
+          lang={articleLang(article)}
           className="font-extrabold text-white tracking-[var(--letter-spacing-tight)]"
           style={{
             fontSize: fontSize.pageHero,

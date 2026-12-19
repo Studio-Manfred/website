@@ -6,6 +6,7 @@ import { CustomerJourney } from "@/components/customer-journey/CustomerJourney";
 import { getCase } from "@/lib/cases";
 import { CJ_CASE_DEFAULTS, CJ_CASE_SLUG } from "@/lib/customer-journey/case";
 import { INDUSTRIES } from "@/lib/customer-journey/datasets";
+import { pageMetadata } from "@/lib/seo";
 import { industryFromSegments, industryPath } from "@/lib/customer-journey/slugs";
 
 // The Customer Journey Intelligence tool as a case, on the same pattern as the
@@ -33,11 +34,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { title, intro } = await load();
   // The case address alone keeps its plain title; an industry link names it.
   const named = industry?.length ? `${title} · ${INDUSTRIES[id].name}` : title;
-  return {
+  return pageMetadata({
     title: `${named} — Studio Manfred`,
     description: intro,
-    alternates: { canonical: industry?.length ? industryPath(id) : `/cases/${CJ_CASE_SLUG}` },
-  };
+    path: industry?.length ? industryPath(id) : `/cases/${CJ_CASE_SLUG}`,
+  });
 }
 
 export default async function CustomerJourneyCasePage({ params }: Props) {

@@ -3,6 +3,7 @@ import { PageNav } from "@/components/PageNav";
 import { Footer } from "@/components/Footer";
 import { TripleDiamondRoles } from "@/components/TripleDiamondRoles";
 import { getCase } from "@/lib/cases";
+import { pageMetadata } from "@/lib/seo";
 import { TD_CASE_DEFAULTS, TD_CASE_SLUG } from "@/lib/triple-diamond";
 
 // The Triple Diamond page as a case (STU-1179). This static route wins over
@@ -23,7 +24,7 @@ async function load() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, intro } = await load();
-  return { title: `${title} — Studio Manfred`, description: intro };
+  return pageMetadata({ title: `${title} — Studio Manfred`, description: intro, path: `/cases/${TD_CASE_SLUG}` });
 }
 
 export default async function TripleDiamondCasePage() {

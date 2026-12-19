@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { CaseStudy } from "@/components/CaseStudy";
 import { CasePasswordGate } from "@/components/CasePasswordGate";
 import { getCase, isCaseLocked } from "@/lib/cases";
+import { SITE_URL } from "@/lib/seo";
 import { unlockCase } from "./actions";
 import { caseFromUnlockCookie } from "./unlock";
 
@@ -19,7 +20,13 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ wrong?
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const open = await getCase(slug);
-  if (open) return { title: `${open.title} — Studio Manfred`, description: open.intro || undefined };
+  if (open) {
+    return {
+      title: `${open.title} — Studio Manfred`,
+      description: open.intro || undefined,
+      alternates: { canonical: `${SITE_URL}/cases/${slug}` },
+    };
+  }
   const unlocked = await caseFromUnlockCookie(slug);
   if (unlocked) return { title: `${unlocked.title} — Studio Manfred`, robots: { index: false, follow: false } };
   if (await isCaseLocked(slug)) return { title: "Password protected case — Studio Manfred", robots: { index: false, follow: false } };

@@ -16,7 +16,7 @@ const { maybeSingle, supabaseChain } = vi.hoisted(() => {
 vi.mock("@/lib/supabase", () => ({ supabase: supabaseChain }));
 
 const navMocks = vi.hoisted(() => ({
-  redirect: vi.fn((url: string) => {
+  permanentRedirect: vi.fn((url: string) => {
     const e = new Error(`__REDIRECT__:${url}`);
     (e as Error & { digest?: string }).digest = `NEXT_REDIRECT;${url}`;
     throw e;
@@ -32,7 +32,7 @@ import NewsSlugRedirect from "./page";
 
 beforeEach(() => {
   maybeSingle.mockReset();
-  navMocks.redirect.mockClear();
+  navMocks.permanentRedirect.mockClear();
   navMocks.notFound.mockClear();
   supabaseChain.from.mockClear();
   supabaseChain.select.mockClear();
@@ -61,7 +61,7 @@ describe("/news/[slug] → /writing/<full-slug> redirect", () => {
       "__REDIRECT__:/writing/git-gud-through-data-and-boost-your-performance-1777974355216",
     );
 
-    expect(navMocks.redirect).toHaveBeenCalledWith(
+    expect(navMocks.permanentRedirect).toHaveBeenCalledWith(
       "/writing/git-gud-through-data-and-boost-your-performance-1777974355216",
     );
     expect(navMocks.notFound).not.toHaveBeenCalled();
@@ -92,7 +92,7 @@ describe("/news/[slug] → /writing/<full-slug> redirect", () => {
 
     await expect(callPage("does-not-exist")).rejects.toThrow("__NOTFOUND__");
     expect(navMocks.notFound).toHaveBeenCalledTimes(1);
-    expect(navMocks.redirect).not.toHaveBeenCalled();
+    expect(navMocks.permanentRedirect).not.toHaveBeenCalled();
   });
 
   it("calls notFound() when Supabase returns an error", async () => {
@@ -100,7 +100,7 @@ describe("/news/[slug] → /writing/<full-slug> redirect", () => {
 
     await expect(callPage("anything")).rejects.toThrow("__NOTFOUND__");
     expect(navMocks.notFound).toHaveBeenCalledTimes(1);
-    expect(navMocks.redirect).not.toHaveBeenCalled();
+    expect(navMocks.permanentRedirect).not.toHaveBeenCalled();
   });
 
   it("escapes LIKE wildcards in the user-provided slug", async () => {

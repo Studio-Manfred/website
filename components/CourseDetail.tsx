@@ -3,7 +3,9 @@ import Image from "next/image";
 import { PageNav } from "@/components/PageNav";
 import { Footer } from "@/components/Footer";
 import { FadeIn } from "@/components/FadeIn";
+import { JsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/ds";
+import { courseData } from "@/lib/structured-data";
 import type { Course, ContentBlock } from "@/lib/courses";
 
 function Block({ block }: { block: ContentBlock }) {
@@ -132,6 +134,7 @@ function Block({ block }: { block: ContentBlock }) {
 export function CourseDetail({ course }: { course: Course }) {
   return (
     <>
+      <JsonLd data={courseData(course)} />
       <PageNav variant="white" />
       <main id="main" tabIndex={-1}>
         <section className="bg-white px-6 md:px-12 py-20 md:py-32">

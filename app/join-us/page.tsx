@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { PageNav } from "@/components/PageNav";
 import { Footer } from "@/components/Footer";
@@ -8,11 +7,14 @@ import { GetInTouchLink } from "@/components/GetInTouchLink";
 import { LoopingPhoto } from "@/components/LoopingPhoto";
 import { Section } from "@/components/Section";
 import { VibesMarquee } from "@/components/VibesMarquee";
+import { pageMetadata } from "@/lib/seo";
 import { fontSize } from "@/lib/typography";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Recruitment, salary and benefits — Studio Manfred",
-};
+  description: "What it is like to work as a product or design consultant at Studio Manfred: how we recruit, our salary model and our benefits.",
+  path: "/join-us",
+});
 
 const reasons = [
   "We are a financially stable and secure company right from the start",
