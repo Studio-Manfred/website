@@ -20,6 +20,7 @@ version-tag releases, so dates below correspond to production deploys of `main`.
 
 ### Added
 
+- **About**: numbers from Vercel that show how much we build ourselves.
 - **Services and About**: new pages for customer research, product, UX and service design, and design and product leadership (under `/services`), and an About page built on the manifesto. The menu has links to Services and About. The home page itself is unchanged.
 - **Search and AI search**: the site has a `robots.txt` and a `sitemap.xml`. Every public page has its own title and description and a canonical address on studiomanfred.com. The home page, articles and courses carry structured data (Organization, Article, Course).
 - **Group page** (`/group`): introduces SeventyOne, Manfred and Mather as a collective — pillars of value, how we work, capability areas, selected cases and partners. Linked from the "SeventyOne Group" heading in the footer.

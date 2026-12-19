@@ -45,6 +45,7 @@ export const about: CopyPageContent = {
               text: [
                 "AI is a tool. Not the answer, and not something you buy because it's cool.",
                 "More data and more speed don't help if you're heading the wrong way. So we put as much work into the people who steer as into the tech. And we use the tools ourselves, so we know what we're talking about.",
+                "Some numbers, so it's not just talk. January to November 2026: 21 new projects and 1,884 deployments. That's top 2% on Vercel, the platform we build on.",
               ],
             },
             {
