@@ -21,6 +21,16 @@ describe("sitemap (against MSW)", () => {
     expect(entry?.lastModified).toBeTruthy();
   });
 
+  it("gives a date stored without a time zone one, or Google rejects it", async () => {
+    server.use(
+      http.get("*/rest/v1/blog_posts", () =>
+        HttpResponse.json([{ slug: "old-post", title: "Old", content: "", published_at: "2024-03-05T14:33:04" }]),
+      ),
+    );
+    const entry = (await sitemap()).find((e) => e.url.endsWith("/writing/old-post"));
+    expect(entry?.lastModified).toBe("2024-03-05T14:33:04Z");
+  });
+
   it("lists open cases but not locked ones or drafts", async () => {
     const all = await paths();
     expect(all).toContain("/cases/example-case");

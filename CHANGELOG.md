@@ -8,6 +8,7 @@ version-tag releases, so dates below correspond to production deploys of `main`.
 
 ### Fixed
 
+- **Sitemap**: article dates have a time zone, so Google Search Console no longer reports them as invalid.
 - **Writing**: article summaries show `&` and quotes as normal characters instead of codes such as `&amp;`. Swedish articles are marked as Swedish, so screen readers use the right voice.
 - **Redirects**: the old `/news` links redirect permanently (308), so search engines move to the new addresses.
 - **Join us**: no sideways scroll on a phone. The two-column blocks stack and the photo cluster shrinks with the screen.

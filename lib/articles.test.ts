@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { articleDescription, articleLang, cleanContent, getArticle, getArticles, stripHtml } from "./articles";
+import { articleDescription, articleLang, cleanContent, getArticle, getArticles, stripHtml, withTimeZone } from "./articles";
 
 describe("cleanContent", () => {
   it("replaces WordPress [caption] shortcodes with <figure> tags", () => {
@@ -51,6 +51,19 @@ describe("stripHtml", () => {
 
   it("trims surrounding whitespace", () => {
     expect(stripHtml("   <p>hi</p>   ")).toBe("hi");
+  });
+});
+
+describe("withTimeZone", () => {
+  it("marks a time without a zone as UTC", () => {
+    expect(withTimeZone("2024-03-05T14:33:04")).toBe("2024-03-05T14:33:04Z");
+    expect(withTimeZone("2024-03-05T14:33:04.123")).toBe("2024-03-05T14:33:04.123Z");
+  });
+
+  it("leaves a date that is already complete, or missing, as it is", () => {
+    for (const date of ["2024-03-05T14:33:04Z", "2024-03-05T14:33:04+00:00", "2024-03-05", null]) {
+      expect(withTimeZone(date as string)).toBe(date);
+    }
   });
 });
 

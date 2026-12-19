@@ -2,9 +2,9 @@
 
 Quick-start notes for future sessions. Audit this before editing — recent changes may have invalidated parts of it.
 
-## 2026-12-19 — Service pages and About (branch `feat/service-and-about-pages`, on top of `feat/ai-search-technical`)
-- Where it stopped: pages, menu links, sitemap and tests are done. Merge PR #73 first.
-- Open, the owner checks these before the merge: are the clients fine with what we say we did, is "When to ping us" and the way of working right, and do Moa, Selma and Markus approve their lines.
+## 2026-12-19 — Service pages and About (PR #74), search metadata (PR #73)
+- Both are merged and live. The sitemap is submitted in Google Search Console; it rejected article dates without a time zone, fixed in `withTimeZone` (`lib/articles.ts`).
+- Owner follow-ups on the copy: named clients, "When to ping us" and the way of working, and the lines about Moa, Selma and Markus.
 
 ## 2026-12-19 — Search metadata for search and AI search (branch `feat/ai-search-technical`)
 - Where it stopped: robots, sitemap, canonicals, own titles and descriptions, structured data, article language and permanent `/news` redirects. How it works: "Search metadata" in CLAUDE.md.

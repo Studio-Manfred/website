@@ -22,6 +22,12 @@ export function cleanContent(html: string): string {
     .trim()
 }
 
+// The intranet stores some dates without a time zone. Google rejects those in the
+// sitemap, and a browser would read them as local time, so we say they are UTC.
+export function withTimeZone(date: string): string {
+  return /T[\d:.]+$/.test(date) ? `${date}Z` : date;
+}
+
 export async function getArticles(): Promise<Article[]> {
   const { data, error } = await supabase
     .from("blog_posts")
@@ -32,6 +38,7 @@ export async function getArticles(): Promise<Article[]> {
   if (error) throw error;
   return data.map((post) => ({
     ...post,
+    published_at: withTimeZone(post.published_at),
     image: post.cover_image_url,
     author: post.profiles?.full_name ?? "Unknown",
     excerpt: stripHtml(post.excerpt ?? ""),
@@ -48,6 +55,7 @@ export async function getArticle(slug: string): Promise<Article | null> {
   if (error) return null;
   return {
     ...data,
+    published_at: withTimeZone(data.published_at),
     image: data.cover_image_url,
     author: data.profiles?.full_name ?? "Unknown",
     excerpt: stripHtml(data.excerpt ?? ""),
