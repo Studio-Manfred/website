@@ -132,6 +132,15 @@ The hero wordmark draws itself, then the headline and the button rise.
 - **First paint.** The server renders the whole hero. `globals.css` hides the wordmark while `data-intro="pending"` under `@media (scripting: enabled)`, so it does not flash before it draws. Another rule, `@media (scripting: none)`, shows `.fade-up` content, since nothing can add `.in-view` without JavaScript. The home menu button shows from the first frame; it does not wait for the intro.
 - Tests: `e2e/hero-intro.spec.ts` records the hero on every frame to check the order, that the whole wordmark never shows early, and the box size. Run it with `--repeat-each=10` after you touch the timing.
 
+### Search metadata (2026-12-19)
+
+- Every public page sets its metadata with `pageMetadata({ title, description, path })` from [lib/seo.ts](lib/seo.ts); courses use `courseMetadata(slug)`. It sets an absolute canonical, because `manfred-website.vercel.app` serves the same site. Do not put a canonical in `app/layout.tsx`: every page without its own would inherit it.
+- A new static page also goes in the list in [app/sitemap.ts](app/sitemap.ts) and in `e2e/seo.spec.ts`. Courses, open cases and articles are added by themselves. Locked cases, `/evaluation`, `/cv` and `/ai` stay out.
+- [app/robots.ts](app/robots.ts) allows everything. Pages that must not be indexed use a `noindex` tag, not a disallow rule.
+- Structured data: [lib/structured-data.ts](lib/structured-data.ts) + [components/JsonLd.tsx](components/JsonLd.tsx). Only say what the page shows. Set `provider` on a course that someone else holds.
+- The intranet stores no language for articles, so `articleLang()` in `lib/articles.ts` finds Swedish by its common words and sets `lang` on the article.
+- A page that is a client component cannot export metadata. `/training-and-courses` is a server page around [components/TrainingCourses.tsx](components/TrainingCourses.tsx).
+
 ### AI landing page under /ai
 
 `/ai` is served by a separate Next.js app (`web/` in

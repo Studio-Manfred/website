@@ -1,0 +1,48 @@
+import { expect, test } from "@playwright/test";
+
+const SITE = "https://studiomanfred.com";
+
+const pages = [
+  "/", "/writing", "/writing/hello-world", "/training-and-courses", "/training-and-courses/designops",
+  "/cases", "/cases/example-case", "/cases/ai-activities-triple-diamond", "/group", "/join-us", "/privacy-policy",
+];
+
+test("every public page has its own title, description and canonical", async ({ request }) => {
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const path of pages) {
+    const html = await (await request.get(path)).text();
+    const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+    expect(canonical?.replace(/\/$/, ""), path).toBe(`${SITE}${path}`.replace(/\/$/, ""));
+    titles.add(html.match(/<title>(.*?)<\/title>/)?.[1] ?? "");
+    descriptions.add(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
+  }
+  expect(titles.size).toBe(pages.length);
+  expect(descriptions.size).toBe(pages.length);
+  expect(descriptions).not.toContain("");
+});
+
+test("a locked case has no canonical and stays out of search", async ({ request }) => {
+  const html = await (await request.get("/cases/locked-case")).text();
+  expect(html).not.toContain('rel="canonical"');
+  expect(html).toMatch(/<meta name="robots" content="noindex/);
+});
+
+test("robots.txt and sitemap.xml are served", async ({ request }) => {
+  expect(await (await request.get("/robots.txt")).text()).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.headers()["content-type"]).toContain("xml");
+  expect(await sitemap.text()).toContain(`<loc>${SITE}/writing/hello-world</loc>`);
+});
+
+for (const [path, type] of [["/", "Organization"], ["/writing/hello-world", "Article"], ["/training-and-courses/designops", "Course"]]) {
+  test(`${path} has ${type} structured data`, async ({ page }) => {
+    await page.goto(path);
+    const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
+    expect(JSON.parse(raw!)["@type"]).toBe(type);
+  });
+}
+
+test("/news redirects permanently", async ({ request }) => {
+  expect((await request.get("/news", { maxRedirects: 0 })).status()).toBe(308);
+});

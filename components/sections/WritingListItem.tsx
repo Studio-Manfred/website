@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Article } from "@/lib/articles";
+import { articleLang, type Article } from "@/lib/articles";
 import { fontSize } from "@/lib/typography";
 
 interface WritingListItemProps {
@@ -7,6 +7,7 @@ interface WritingListItemProps {
 }
 
 export function WritingListItem({ article }: WritingListItemProps) {
+  const lang = articleLang(article);
   return (
     <Link
       href={`/writing/${article.slug}`}
@@ -26,6 +27,7 @@ export function WritingListItem({ article }: WritingListItemProps) {
           {article.author}
         </p>
         <h2
+          lang={lang}
           className="font-extrabold text-white"
           style={{
             fontSize: fontSize.articleCardTitle,
@@ -36,6 +38,7 @@ export function WritingListItem({ article }: WritingListItemProps) {
           {article.title}
         </h2>
         <p
+          lang={lang}
           style={{
             fontSize: "18px",
             color: "var(--color-text-on-brand-muted)",

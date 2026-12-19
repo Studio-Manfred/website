@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
 import { PageNav } from "@/components/PageNav";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/Section";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy — Studio Manfred",
-};
+  description: "How Studio Manfred AB collects, uses and protects personal data, and the rights you have.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

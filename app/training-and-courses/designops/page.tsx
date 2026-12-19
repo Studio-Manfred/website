@@ -1,8 +1,8 @@
 import { courses } from "@/lib/courses";
 import { CourseDetail } from "@/components/CourseDetail";
-import type { Metadata } from "next";
+import { courseMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "DesignOps — Studio Manfred" };
+export const metadata = courseMetadata("designops");
 
 export default function Page() {
   return <CourseDetail course={courses.find((c) => c.slug === "designops")!} />;

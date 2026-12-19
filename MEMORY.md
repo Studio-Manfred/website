@@ -2,6 +2,13 @@
 
 Quick-start notes for future sessions. Audit this before editing — recent changes may have invalidated parts of it.
 
+## 2026-12-19 — Search metadata for search and AI search (branch `feat/ai-search-technical`)
+- Where it stopped: robots, sitemap, canonicals, own titles and descriptions, structured data, article language and permanent `/news` redirects. How it works: "Search metadata" in CLAUDE.md.
+- Next, content (the owner decides the text): a page per service, an About page and people pages, public summaries of the locked cases, new articles, Swedish or not. This matters more for AI search than the technical part.
+- Not checked: whether the site is verified in Google Search Console and Bing Webmaster Tools. Submit the sitemap there after the deploy.
+- Not checked: `getArticle()` has no `published` filter, so a draft may be readable by its URL unless Supabase RLS blocks it.
+- `llms.txt` is left out on purpose: Google does not use it, and studies show almost no crawler reads it.
+
 ## 2026-10-23 — Home hero intro (STU-1183, branch `markus/stu-1183-animated-manfred-wordmark-intro-on-the-home-hero-lottie`)
 - Where it stopped: code, unit tests and e2e tests are done and committed. The PR is not open (the owner reviews the text first). Spec and plan: `docs/superpowers/specs|plans/2026-10-23-hero-wordmark-intro.md`. It is rebased on `main` after the menu (PR #58, STU-1181) merged. The menu button is `absolute` at the top right of the page and shows from the first frame, so it does not wait for the intro. There is no sticky bar and the hero has no `id`.
 - The owner's source files are outside the repo: `~/Downloads/manfred-logo-white-vector.lottie` and `.json` (a trace), `~/Downloads/Comp 1 1.gif` and `~/Desktop/manfred-logo-white-transparent.gif` (the GIF it came from). To rebuild the stencil: `node scripts/build-wordmark-stencil.mjs ~/Downloads/manfred-logo-white-vector.json 0 71`.

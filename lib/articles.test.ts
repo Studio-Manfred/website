@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanContent, getArticle, getArticles, stripHtml } from "./articles";
+import { articleDescription, articleLang, cleanContent, getArticle, getArticles, stripHtml } from "./articles";
 
 describe("cleanContent", () => {
   it("replaces WordPress [caption] shortcodes with <figure> tags", () => {
@@ -37,10 +37,12 @@ describe("stripHtml", () => {
     expect(stripHtml("<p><strong>hi</strong></p>")).toBe("hi");
   });
 
-  it("leaves HTML entities intact (current behaviour)", () => {
-    expect(stripHtml("<p>A first &amp; gentle intro</p>")).toBe(
-      "A first &amp; gentle intro",
-    );
+  it("decodes named and numeric HTML entities", () => {
+    expect(stripHtml("<p>Q&amp;A &#8211; it&#x2019;s &quot;on&quot;&hellip;</p>")).toBe("Q&A – it’s \"on\"…");
+  });
+
+  it("decodes each entity once and leaves unknown ones alone", () => {
+    expect(stripHtml("&amp;lt; &nope; &#99999999;")).toBe("&lt; &nope; &#99999999;");
   });
 
   it("trims surrounding whitespace", () => {
@@ -55,7 +57,7 @@ describe("getArticles (against MSW)", () => {
     const first = articles[0];
     expect(first.slug).toBe("hello-world");
     expect(first.image).toBe("https://cdn.example.com/hello.jpg");
-    expect(first.excerpt).toBe("A first &amp; gentle intro post.");
+    expect(first.excerpt).toBe("A first & gentle intro post.");
     expect(first.author).toBe("Moa Wedin");
   });
 
@@ -99,5 +101,35 @@ describe("getArticle (against MSW)", () => {
   it("returns null when the slug does not exist", async () => {
     const article = await getArticle("does-not-exist");
     expect(article).toBeNull();
+  });
+});
+
+describe("articleDescription", () => {
+  it("uses the excerpt when there is one", () => {
+    expect(articleDescription({ excerpt: "Short intro.", content: "<p>Body</p>" })).toBe("Short intro.");
+  });
+
+  it("falls back to the start of the text, cut at a word", () => {
+    const text = articleDescription({ excerpt: "", content: `<h2>Start</h2><p>${"ledarskap ".repeat(40)}</p>` });
+    expect(text).toMatch(/^Start ledarskap .*ledarskap…$/);
+    expect(text.length).toBeLessThanOrEqual(160);
+  });
+
+  it("keeps a short text whole", () => {
+    expect(articleDescription({ excerpt: "", content: "<p>Short body.</p>" })).toBe("Short body.");
+  });
+});
+
+describe("articleLang", () => {
+  it("finds Swedish", () => {
+    expect(articleLang({ content: "<p>Det är enkelt att leda om du lyssnar på dem som gör jobbet och inte är rädd för att fråga.</p>" })).toBe("sv");
+  });
+
+  it("finds English, also when it quotes some Swedish", () => {
+    expect(articleLang({ content: "<p>We ran a workshop about the customer journey in Stockholm, called Kunden och vi, and this is what we learned from it.</p>" })).toBe("en");
+  });
+
+  it("is English when there is no text", () => {
+    expect(articleLang({ content: "" })).toBe("en");
   });
 });

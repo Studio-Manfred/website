@@ -1,0 +1,67 @@
+import { describe, expect, it } from "vitest";
+import type { Article } from "./articles";
+import { courses } from "./courses";
+import { articleData, courseData, organizationData } from "./structured-data";
+import { TEAM } from "./team";
+
+const article: Article = {
+  id: "1", slug: "a-post", title: "A post", excerpt: "Short intro.", content: "<p>Body</p>",
+  image: "https://cdn.example.com/a.jpg", author_id: "a", published: true,
+  published_at: "2026-04-01T00:00:00Z", created_at: "2026-03-01T00:00:00Z", author: "Moa Bogren",
+};
+
+describe("organizationData", () => {
+  it("matches the contact details in the footer", () => {
+    expect(organizationData()).toMatchObject({
+      "@type": "Organization",
+      name: "Studio Manfred",
+      legalName: "Studio Manfred AB",
+      email: "hello@studiomanfred.com",
+      telephone: "+46793362910",
+      address: { addressLocality: "Stockholm", addressCountry: "SE" },
+    });
+  });
+
+  it("lists the whole team with their roles", () => {
+    expect(organizationData().employee.map((p) => [p.name, p.jobTitle])).toEqual(TEAM.map((m) => [m.name, m.role]));
+  });
+});
+
+describe("articleData", () => {
+  it("describes the article, its author and its publisher", () => {
+    expect(articleData(article)).toMatchObject({
+      "@type": "Article",
+      headline: "A post",
+      description: "Short intro.",
+      datePublished: "2026-04-01T00:00:00Z",
+      inLanguage: "en",
+      url: "https://studiomanfred.com/writing/a-post",
+      image: "https://cdn.example.com/a.jpg",
+      author: { "@type": "Person", name: "Moa Bogren" },
+      publisher: { name: "Studio Manfred" },
+    });
+  });
+
+  it("leaves out an author and an image it does not have", () => {
+    const data = articleData({ ...article, author: "Unknown", image: "" });
+    expect(data).not.toHaveProperty("author");
+    expect(data).not.toHaveProperty("image");
+  });
+});
+
+describe("courseData", () => {
+  const bySlug = (slug: string) => courseData(courses.find((c) => c.slug === slug)!);
+
+  it("names Studio Manfred as the provider", () => {
+    expect(bySlug("designops")).toMatchObject({
+      "@type": "Course",
+      name: "DesignOps",
+      url: "https://studiomanfred.com/training-and-courses/designops",
+      provider: { name: "Studio Manfred" },
+    });
+  });
+
+  it("names IHM as the provider of the course IHM holds", () => {
+    expect(bySlug("cx-management").provider).toMatchObject({ name: "IHM Business School" });
+  });
+});

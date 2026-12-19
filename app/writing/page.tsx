@@ -5,8 +5,15 @@ import { FadeIn } from "@/components/FadeIn";
 import { WritingHeader } from "@/components/sections/WritingHeader";
 import { WritingListItem } from "@/components/sections/WritingListItem";
 import { getArticles } from "@/lib/articles";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = pageMetadata({
+  title: "Writing — Studio Manfred",
+  description: "Articles by the Studio Manfred team on customer research, product discovery, design and leadership.",
+  path: "/writing",
+});
 
 export default async function WritingPage() {
   const articles = await getArticles();

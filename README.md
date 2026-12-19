@@ -124,6 +124,13 @@ endpoint). Config in [`next.config.ts`](next.config.ts).
 Custom events fire via the [`<GetInTouchLink>`](components/GetInTouchLink.tsx)
 client component, which wraps `window.manfred?.("Get in touch", { props: ... })`.
 
+### Search metadata
+
+`lib/seo.ts` sets the title, description and canonical of each page,
+`app/sitemap.ts` and `app/robots.ts` serve `/sitemap.xml` and `/robots.txt`, and
+`lib/structured-data.ts` holds the schema.org data. Add a new static page to the
+list in `app/sitemap.ts`.
+
 ### Data
 
 Writing routes call Supabase directly from server components. Everything else

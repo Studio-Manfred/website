@@ -20,6 +20,8 @@ export type Course = {
   heroImage?: string;
   price: string;
   whenAndWhere?: string;
+  /** Who holds the course, when it is not Studio Manfred. */
+  provider?: string;
 };
 
 export const courses: Course[] = [
@@ -418,6 +420,7 @@ export const courses: Course[] = [
   {
     slug: "cx-management",
     title: "CX Management and Specialist",
+    provider: "IHM Business School",
     tagline: "Integrate customer experience in all processes, strengthen the brand, and retain your existing customers. This course is a two year education held by IHM Business School, where we together with House of CX hold a six month class in CX Management.",
     content: [
       {

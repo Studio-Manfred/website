@@ -1,4 +1,4 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 function escapeLikePattern(s: string): string {
@@ -21,5 +21,5 @@ export default async function NewsSlugRedirect({
     .maybeSingle();
 
   if (error || !data?.slug) notFound();
-  redirect(`/writing/${data.slug}`);
+  permanentRedirect(`/writing/${data.slug}`);
 }
