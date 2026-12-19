@@ -20,6 +20,7 @@ import { fontSize } from "@/lib/typography";
 
 const links = [
   { title: "Home", href: "/", line: "Back to start." },
+  { title: "Services", href: "/services", line: "Yep. Of course. Just when you need it." },
   {
     title: "Writing",
     href: "/writing",
@@ -31,6 +32,7 @@ const links = [
     line: "Steal our tricks. We won't mind.",
   },
   { title: "Cases", href: "/cases", line: "Work we're proud of. Mostly." },
+  { title: "About", href: "/about", line: "Who's Manfred, anyway?" },
 ];
 
 interface SiteMenuProps {

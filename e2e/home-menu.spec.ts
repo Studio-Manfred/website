@@ -59,13 +59,13 @@ test.describe("home menu", () => {
     await expect(bar(page)).toHaveCount(0);
   });
 
-  test("lists Writing, Training & Courses and Cases, and hides Home on the home page", async ({
+  test("lists every other page, and hides Home on the home page", async ({
     page,
   }) => {
     await page.goto("/");
     await openPanel(page);
     const nav = panel(page).getByRole("navigation", { name: "Primary" });
-    await expect(nav.getByRole("link")).toHaveCount(3);
+    await expect(nav.getByRole("link")).toHaveCount(5);
     await expect(nav.getByRole("link", { name: /^Cases/ })).toHaveAttribute(
       "href",
       "/cases",

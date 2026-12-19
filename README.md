@@ -124,6 +124,11 @@ endpoint). Config in [`next.config.ts`](next.config.ts).
 Custom events fire via the [`<GetInTouchLink>`](components/GetInTouchLink.tsx)
 client component, which wraps `window.manfred?.("Get in touch", { props: ... })`.
 
+### Text pages
+
+The service pages and About get their copy from `lib/services.ts` and
+`lib/about.ts`, drawn by `components/CopyPage.tsx`.
+
 ### Search metadata
 
 `lib/seo.ts` sets the title, description and canonical of each page,

@@ -10,7 +10,7 @@ describe("sitemap (against MSW)", () => {
   it("lists the static pages and every course", async () => {
     expect(await paths()).toEqual(
       expect.arrayContaining([
-        "/", "/writing", "/training-and-courses", "/cases", "/group", "/join-us", "/privacy-policy",
+        "/", "/writing", "/training-and-courses", "/cases", "/group", "/join-us", "/about", "/services", "/services/customer-research", "/services/product-ux-service-design", "/services/design-leadership", "/privacy-policy",
         ...courses.map((c) => `/training-and-courses/${c.slug}`),
       ]),
     );

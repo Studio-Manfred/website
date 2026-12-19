@@ -18,6 +18,11 @@ const ROUTES = [
   "/join-us",
   "/privacy-policy",
   "/group",
+  "/services",
+  "/services/customer-research",
+  "/services/product-ux-service-design",
+  "/services/design-leadership",
+  "/about",
 ] as const;
 
 for (const route of ROUTES) {

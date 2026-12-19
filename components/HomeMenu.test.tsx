@@ -56,14 +56,16 @@ describe("HomeMenu", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("lists Writing, Training & Courses and Cases on the home page", async () => {
+  it("lists every page but Home on the home page", async () => {
     await openMenu();
     const nav = screen.getByRole("navigation", { name: "Primary" });
     const links = within(nav).getAllByRole("link");
     const expected = [
+      ["Services", "/services"],
       ["Writing", "/writing"],
       ["Training & Courses", "/training-and-courses"],
       ["Cases", "/cases"],
+      ["About", "/about"],
     ];
     expect(links).toHaveLength(expected.length);
     expect(within(nav).queryByText("Home")).not.toBeInTheDocument();

@@ -9,11 +9,13 @@ const PAGES = [
   { path: "/training-and-courses", nav: "blue", hides: "Training & Courses" },
   { path: "/join-us", nav: "blue", hides: null },
   { path: "/cases", nav: "white", hides: "Cases" },
+  { path: "/services", nav: "blue", hides: "Services" },
+  { path: "/about", nav: "blue", hides: "About" },
   { path: "/privacy-policy", nav: "white", hides: null },
   { path: "/training-and-courses/designops", nav: "white", hides: null },
 ] as const;
 
-const ALL_LINKS = ["Home", "Writing", "Training & Courses", "Cases"];
+const ALL_LINKS = ["Home", "Services", "Writing", "Training & Courses", "Cases", "About"];
 
 const menuButton = (page: Page) =>
   page.getByRole("button", { name: "Open menu" });
@@ -336,12 +338,14 @@ test.describe("the hamburger turns into a cross", () => {
             return [Math.round(Number(t?.delay)), t?.duration];
           }),
       );
-    // /writing hides Writing: three rows (Home, Training, Cases) and the Get in touch block.
+    // /writing hides Writing: five rows (Home, Services, Training, Cases, About) and the Get in touch block.
     expect(await reveals()).toEqual([
       [100, 350],
       [150, 350],
       [200, 350],
       [250, 350],
+      [300, 350],
+      [350, 350],
     ]);
     await settled(page);
     await page.keyboard.press("Escape");

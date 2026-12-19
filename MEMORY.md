@@ -2,9 +2,13 @@
 
 Quick-start notes for future sessions. Audit this before editing — recent changes may have invalidated parts of it.
 
+## 2026-12-19 — Service pages and About (branch `feat/service-and-about-pages`, on top of `feat/ai-search-technical`)
+- Where it stopped: pages, menu links, sitemap and tests are done. Merge PR #73 first.
+- Open, the owner checks these before the merge: are the clients fine with what we say we did, is "When to ping us" and the way of working right, and do Moa, Selma and Markus approve their lines.
+
 ## 2026-12-19 — Search metadata for search and AI search (branch `feat/ai-search-technical`)
 - Where it stopped: robots, sitemap, canonicals, own titles and descriptions, structured data, article language and permanent `/news` redirects. How it works: "Search metadata" in CLAUDE.md.
-- Next, content (the owner decides the text): a page per service, an About page and people pages, public summaries of the locked cases, new articles, Swedish or not. This matters more for AI search than the technical part.
+- Next, content (the owner decides the text): people pages, public summaries of the locked cases, new articles, Swedish or not. This matters more for AI search than the technical part.
 - Not checked: whether the site is verified in Google Search Console and Bing Webmaster Tools. Submit the sitemap there after the deploy.
 - Not checked: `getArticle()` has no `published` filter, so a draft may be readable by its URL unless Supabase RLS blocks it.
 - `llms.txt` is left out on purpose: Google does not use it, and studies show almost no crawler reads it.
