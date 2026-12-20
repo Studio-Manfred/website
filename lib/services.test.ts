@@ -59,4 +59,9 @@ describe("service and about pages", () => {
     const people = (p: CopyPageContent) => p.sections.flatMap((s) => s.blocks).flatMap((b) => (b.kind === "people" ? b.items.map((i) => i.name) : []));
     expect(people(aboutSv)).toEqual(people(about));
   });
+
+  it("says Mentimeter was a Studio Manfred job, and how long it ran", () => {
+    const leadership = services.find((s) => s.path === "/services/design-leadership")!;
+    expect(text(leadership)).toMatch(/Jens was .*Design Director at Mentimeter for a year and a half, as a Studio Manfred consultant/);
+  });
 });

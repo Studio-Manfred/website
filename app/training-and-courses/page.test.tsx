@@ -89,3 +89,22 @@ describe("TrainingPage accordion ARIA", () => {
     }
   });
 });
+
+describe("custom training", () => {
+  it("names the three formats and how many people each takes", () => {
+    render(<TrainingPage />);
+    const custom = screen.getByRole("heading", { name: "Yeah, we do custom stuff too" }).parentElement!;
+    const items = Array.from(custom.querySelectorAll("li")).map((li) => li.textContent);
+    expect(items).toEqual([
+      expect.stringMatching(/In-house.*5–20 people/),
+      expect.stringMatching(/Open courses.*5–10 people/),
+      expect.stringMatching(/Berghs.*10–20 people/),
+    ]);
+  });
+
+  it("says we also run workshops and coaching, not only courses", () => {
+    render(<TrainingPage />);
+    expect(screen.getByText(/workshops on your own work/)).toBeInTheDocument();
+    expect(screen.getByText(/coach design leaders and teams/)).toBeInTheDocument();
+  });
+});
