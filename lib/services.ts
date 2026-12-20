@@ -398,7 +398,7 @@ export const services: CopyPageContent[] = [
               {
                 title: "Mentimeter",
                 text: [
-                  "Interim Design Director. Design foundations, a design system, content and accessibility, and one design language for the whole company.",
+                  "Jens was interim Design Director at Mentimeter for a year and a half, as a Studio Manfred consultant. Design foundations, a design system, content and accessibility, and one design language for the whole company.",
                 ],
               },
             ],

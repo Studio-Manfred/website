@@ -114,6 +114,20 @@ export function TrainingCourses() {
           >
             Custom-made training or programmes for product companies. Product Discovery, Design Thinking, Impact Mapping, Customer Journey Mapping, Design Sprints, DesignOps — say the word and we come running.
           </p>
+          <ul
+            className="font-light text-white mb-10 list-disc pl-6 flex flex-col gap-3"
+            style={{ fontSize: "clamp(1.125rem, 2vw, 1.5rem)", maxWidth: "52ch", lineHeight: 1.6 }}
+          >
+            <li>In-house at your company, built around your team and your product. 5–20 people.</li>
+            <li>Open courses at our place in Stockholm. 5–10 people.</li>
+            <li>At schools, such as Berghs. 10–20 people.</li>
+          </ul>
+          <p
+            className="font-light text-white mb-10"
+            style={{ fontSize: "clamp(1.125rem, 2vw, 1.5rem)", maxWidth: "52ch", lineHeight: 1.6 }}
+          >
+            Rather not sit through a course? We also run workshops on your own work, like mapping one of your customer journeys, and we coach design leaders and teams.
+          </p>
           <Button variant="inverse" size="lg" asChild>
             <a href="mailto:hello@studiomanfred.com">Ping us</a>
           </Button>

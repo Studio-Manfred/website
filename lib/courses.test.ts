@@ -51,3 +51,10 @@ describe("courses array", () => {
     }
   });
 });
+
+describe("customer journey mapping", () => {
+  it("tells the course apart from a workshop on the client's own journey", () => {
+    const course = courses.find((c) => c.slug === "customer-journey-mapping")!;
+    expect(JSON.stringify(course.content)).toMatch(/workshop on one of your own customer journeys/);
+  });
+});

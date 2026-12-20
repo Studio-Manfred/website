@@ -134,6 +134,10 @@ export const courses: Course[] = [
       },
       {
         kind: "text",
+        text: "Rather work on the real thing than learn the method? We also run a workshop on one of your own customer journeys, with your team, and you leave with the improvements to start with. Just ask.",
+      },
+      {
+        kind: "text",
         text: "We have divided the training into 2 days. First day we focus on insights and customer journey mapping, the second day we focus on customer journey management and improving your organizational customer experience capability.",
       },
       {
