@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/FadeIn";
 import { useState, useEffect, useRef } from "react";
+import { prefersReducedMotion } from "@/lib/prefers-reduced-motion";
 import { TEAM, type TeamMember } from "@/lib/team";
 
 const team = TEAM;
@@ -35,6 +36,10 @@ type Floater = {
 
 export function Team({ members = team }: { members?: TeamMember[] }) {
   const [rave, setRave] = useState(false);
+  // Read when the rave starts: people who ask for reduced motion get the
+  // colours, but nothing that flashes, spins or floats.
+  const [still, setStill] = useState(false);
+  const moving = rave && !still;
   const [floaters, setFloaters] = useState<Floater[]>([]);
   const [flash, setFlash] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -42,7 +47,7 @@ export function Team({ members = team }: { members?: TeamMember[] }) {
   const idRef = useRef(0);
 
   useEffect(() => {
-    if (rave) {
+    if (moving) {
       intervalRef.current = setInterval(() => {
         const newFloater: Floater = {
           id: idRef.current++,
@@ -72,7 +77,7 @@ export function Team({ members = team }: { members?: TeamMember[] }) {
       if (intervalRef.current) clearInterval(intervalRef.current);
       if (flashRef.current) clearInterval(flashRef.current);
     };
-  }, [rave]);
+  }, [moving]);
 
   return (
     <section
@@ -148,7 +153,7 @@ export function Team({ members = team }: { members?: TeamMember[] }) {
             className="leading-[var(--line-height-tight)] tracking-[var(--letter-spacing-tight)] mb-16 md:mb-20 text-center"
             style={{
               fontSize: "clamp(2.5rem, 6vw, 5rem)",
-              animation: rave ? "colorShift 1s linear infinite" : "none",
+              animation: moving ? "colorShift 1s linear infinite" : "none",
             }}
           >
             <span
@@ -182,7 +187,7 @@ export function Team({ members = team }: { members?: TeamMember[] }) {
                           inset: "-8px",
                           borderRadius: frame.borderRadius,
                           border: `4px solid ${colors[0]}`,
-                          animation: frame.animation,
+                          animation: moving ? frame.animation : "none",
                           boxShadow: `0 0 20px ${colors[0]}, 0 0 40px ${colors[0]}`,
                           zIndex: 2,
                         }}
@@ -196,7 +201,7 @@ export function Team({ members = team }: { members?: TeamMember[] }) {
                           inset: "-16px",
                           borderRadius: frame.borderRadius,
                           border: `2px dashed ${colors[1]}`,
-                          animation: `${frame.animation.replace("1.5s", "3s").replace("2s", "4s")} reverse`,
+                          animation: moving ? `${frame.animation.replace("1.5s", "3s").replace("2s", "4s")} reverse` : "none",
                           boxShadow: `0 0 15px ${colors[1]}`,
                           zIndex: 1,
                         }}
@@ -246,8 +251,11 @@ export function Team({ members = team }: { members?: TeamMember[] }) {
 
         <div className="flex justify-center mt-16">
           <button
-            onClick={() => setRave(!rave)}
-            className={rave ? "rave-btn" : ""}
+            onClick={() => {
+              setStill(prefersReducedMotion());
+              setRave(!rave);
+            }}
+            className={moving ? "rave-btn" : ""}
             style={{
               padding: "16px 48px",
               fontSize: "1.1rem",
@@ -255,7 +263,7 @@ export function Team({ members = team }: { members?: TeamMember[] }) {
               border: rave ? "3px solid #ff00ff" : "3px solid var(--color-business-blue)",
               borderRadius: "100px",
               background: rave ? "transparent" : "var(--color-business-blue)",
-              color: rave ? "#ff00ff" : "white",
+              color: rave ? "#ff80ff" : "white",
               cursor: "pointer",
               letterSpacing: "0.05em",
               boxShadow: rave ? "0 0 30px #ff00ff, 0 0 60px #ff00ff" : "none",
