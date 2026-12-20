@@ -120,3 +120,48 @@ describe("Team with more members than rave styles", () => {
     ).toBeInTheDocument();
   });
 });
+
+describe("Team rave with reduced motion", () => {
+  function reduceMotion() {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("reduce"),
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+  }
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("keeps the colours but sends no emojis and does not flash", () => {
+    reduceMotion();
+    const { container } = render(<Team />);
+    fireEvent.click(screen.getByRole("button", { name: /make it rave/i }));
+    const section = container.querySelector("section")!;
+    const first = section.style.background;
+    act(() => {
+      vi.advanceTimersByTime(300 * 10);
+    });
+    expect(countFloaters(container)).toBe(0);
+    expect(section.style.background).toBe(first);
+    expect(screen.getByRole("button", { name: /stop the rave/i })).toBeInTheDocument();
+  });
+
+  it("does not spin, morph or pulse anything", () => {
+    reduceMotion();
+    const { container } = render(<Team />);
+    fireEvent.click(screen.getByRole("button", { name: /make it rave/i }));
+    const animated = Array.from(container.querySelectorAll<HTMLElement>("[style]")).filter(
+      (el) => el.style.animation && el.style.animation !== "none",
+    );
+    expect(animated).toEqual([]);
+    expect(container.querySelector(".rave-btn")).toBeNull();
+  });
+});
+
+describe("Team rave contrast", () => {
+  it("draws the stop button in a pink light enough for the dark background", () => {
+    render(<Team />);
+    fireEvent.click(screen.getByRole("button", { name: /make it rave/i }));
+    expect(screen.getByRole("button", { name: /stop the rave/i }).style.color).toBe("rgb(255, 128, 255)");
+  });
+});
