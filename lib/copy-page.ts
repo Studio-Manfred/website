@@ -10,6 +10,8 @@ export type CopyBlock =
 
 export type CopyPageContent = {
   path: string;
+  /** Set on a page that is not in English; the page marks its text with it. */
+  lang?: "sv";
   /** The plain name, above the heading. */
   name: string;
   /** For the browser tab and search results. */

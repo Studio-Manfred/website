@@ -28,7 +28,7 @@ function Copy({ children }: { children: string }) {
   });
 }
 
-function Block({ block }: { block: CopyBlock }) {
+function Block({ block, sv }: { block: CopyBlock; sv: boolean }) {
   switch (block.kind) {
     case "text":
       return <p><Copy>{block.text}</Copy></p>;
@@ -72,9 +72,9 @@ function Block({ block }: { block: CopyBlock }) {
     case "contact":
       return (
         <address className="not-italic">
-          Studio Manfred AB, Stockholm, Sweden
+          {sv ? "Studio Manfred AB, Stockholm" : "Studio Manfred AB, Stockholm, Sweden"}
           <br />
-          Organisational number 559419-6171
+          {sv ? "Organisationsnummer" : "Organisational number"} 559419-6171
           <br />
           <a href={`mailto:${contact.email}`} className="underline underline-offset-4">{contact.email}</a>
           <br />
@@ -86,10 +86,11 @@ function Block({ block }: { block: CopyBlock }) {
 
 /** A text page: the service pages and About. The copy lives in lib/services.ts and lib/about.ts. */
 export function CopyPage({ page }: { page: CopyPageContent }) {
+  const sv = page.lang === "sv";
   return (
     <>
       <PageNav variant="blue" />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} lang={page.lang}>
         <Section background="blue" width="wide" flush padding="first">
           <p className="text-white font-normal mb-4" style={{ fontSize: fontSize.lead }}>{page.name}</p>
           <h1 className={`${headingClass} text-white mb-10 max-w-[18ch]`} style={{ fontSize: fontSize.sectionTitle }}>
@@ -99,7 +100,7 @@ export function CopyPage({ page }: { page: CopyPageContent }) {
             {page.intro.map((text) => <p key={text}><Copy>{text}</Copy></p>)}
           </div>
           <Button variant="inverse" size="lg" asChild>
-            <GetInTouchLink location={`${page.path}-top`} />
+            <GetInTouchLink location={`${page.path}-top`}>{sv ? page.cta.label : undefined}</GetInTouchLink>
           </Button>
         </Section>
 
@@ -110,7 +111,7 @@ export function CopyPage({ page }: { page: CopyPageContent }) {
                 {heading}
               </h2>
               <div className="font-light text-[var(--color-text-primary)] flex flex-col gap-8 max-w-[60ch]" style={bodyStyle}>
-                {blocks.map((block, n) => <Block key={n} block={block} />)}
+                {blocks.map((block, n) => <Block key={n} block={block} sv={sv} />)}
               </div>
             </div>
           </Section>

@@ -10,6 +10,14 @@ describe("pageMetadata", () => {
       alternates: { canonical: `${SITE_URL}/writing` },
     });
   });
+
+  it("points a translated page to every language version, English as the default", () => {
+    const m = pageMetadata({ title: "Om oss", description: "Vi.", path: "/om-oss", languages: { en: "/about", sv: "/om-oss" } });
+    expect(m.alternates).toEqual({
+      canonical: `${SITE_URL}/om-oss`,
+      languages: { en: `${SITE_URL}/about`, sv: `${SITE_URL}/om-oss`, "x-default": `${SITE_URL}/about` },
+    });
+  });
 });
 
 describe("courseMetadata", () => {

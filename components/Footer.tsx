@@ -72,13 +72,12 @@ export function Footer() {
           <a href="https://www.seventyoneconsulting.se/kontakt/david-cederblad" target="_blank" rel="noopener noreferrer">@david</a> and{" "}
           <a href="https://www.matherstudio.se/contact" target="_blank" rel="noopener noreferrer">@moa</a> 👋🏽
         </p>
-        <a
-          href="/privacy-policy"
-          className="font-light"
-          style={{ fontSize: "clamp(1rem, 1.75vw, 1.4rem)" }}
-        >
-          Privacy Policy
-        </a>
+        <p className="font-light flex flex-wrap justify-center gap-x-8 gap-y-2" style={{ fontSize: "clamp(1rem, 1.75vw, 1.4rem)" }}>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <Link href="/om-oss" lang="sv" hrefLang="sv">
+            Om oss på svenska
+          </Link>
+        </p>
       </Section>
     </>
   );

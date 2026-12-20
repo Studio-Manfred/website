@@ -6,6 +6,10 @@ version-tag releases, so dates below correspond to production deploys of `main`.
 
 ## [Unreleased]
 
+### Added
+
+- **Om oss**: a Swedish About page at `/om-oss`, with what we do, our courses and who we are. The footer links to it, and search engines are told that it and `/about` are the same page in two languages.
+
 ### Fixed
 
 - **Speed**: pages show up much faster, most of all on a phone. The font is now small separate files; before, 12 whole font files came inside the stylesheet.
