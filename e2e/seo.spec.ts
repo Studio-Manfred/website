@@ -5,7 +5,7 @@ const SITE = "https://studiomanfred.com";
 const pages = [
   "/", "/writing", "/writing/hello-world", "/training-and-courses", "/training-and-courses/designops",
   "/cases", "/cases/example-case", "/cases/ai-activities-triple-diamond", "/group", "/join-us",
-  "/services", "/services/customer-research", "/services/product-ux-service-design", "/services/design-leadership", "/about", "/privacy-policy",
+  "/services", "/services/customer-research", "/services/product-ux-service-design", "/services/design-leadership", "/about", "/om-oss", "/privacy-policy",
 ];
 
 test("every public page has its own title, description and canonical", async ({ request }) => {
@@ -34,6 +34,25 @@ test("robots.txt and sitemap.xml are served", async ({ request }) => {
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.headers()["content-type"]).toContain("xml");
   expect(await sitemap.text()).toContain(`<loc>${SITE}/writing/hello-world</loc>`);
+  expect(await sitemap.text()).toContain(`<loc>${SITE}/om-oss</loc>`);
+  expect(await sitemap.text()).toContain(`hreflang="sv" href="${SITE}/om-oss"`);
+});
+
+test("About and Om oss point to each other as translations", async ({ request }) => {
+  for (const path of ["/about", "/om-oss"]) {
+    const html = await (await request.get(path)).text();
+    expect(html, path).toContain(`hrefLang="sv" href="${SITE}/om-oss"`);
+    expect(html, path).toContain(`hrefLang="en" href="${SITE}/about"`);
+  }
+  const sv = await (await request.get("/om-oss")).text();
+  expect(sv).toMatch(/<main[^>]*lang="sv"/);
+});
+
+test("the footer links to the Swedish page, marked as Swedish", async ({ page }) => {
+  await page.goto("/");
+  const link = page.getByRole("link", { name: "Om oss på svenska" });
+  await expect(link).toHaveAttribute("href", "/om-oss");
+  await expect(link).toHaveAttribute("lang", "sv");
 });
 
 for (const [path, type] of [["/", "Organization"], ["/writing/hello-world", "Article"], ["/training-and-courses/designops", "Course"], ["/services/customer-research", "Service"], ["/about", "Organization"]]) {

@@ -139,6 +139,13 @@ The hero wordmark draws itself, then the headline and the button rise.
 - Source and voice: the manifesto in [docs/copy/manifest.md](docs/copy/manifest.md). Manfred are consultants, not a studio with fixed prices. `lib/services.test.ts` fails on words the brand guide bans.
 - These pages use `<Section width="wide" flush>`: `flush` drops the DS `Container`'s own side padding, so the text lines up with the logo in the nav row (`e2e/copy-pages.spec.ts` measures it). `background="cream"` has no effect: `--color-cream` is not defined anywhere.
 
+### Swedish About page (2026-12-20)
+
+- `/om-oss` is the Swedish About page: [lib/about-sv.ts](lib/about-sv.ts), drawn by the same `CopyPage`. It has every section of the English page plus two of its own (`svOnly`: services, and courses and workshops), because the service pages are only in English. `lib/services.test.ts` fails if the two pages drift apart (sections, block kinds, people). Change both together.
+- A page with `lang: "sv"` sets `lang="sv"` on its `<main>` (the nav and footer stay English), and Swedish labels in the contact block and buttons.
+- `/about` and `/om-oss` name each other as translations (`aboutLanguages` in [lib/seo.ts](lib/seo.ts)), in the page head and in the sitemap, with English as `x-default`.
+- The footer links to it as "Om oss på svenska", marked `lang="sv"`.
+
 ### Fonts (2026-12-19)
 
 The DS stylesheet holds 12 Host Grotesk files as text (940 KB), which blocked the first paint. `postcss.config.mjs` drops every `@font-face` with a `data:` URL, and `app/layout.tsx` loads the same font with `next/font/google` (downloaded at build time, served from our domain). The font name must stay "Host Grotesk": the DS tokens and the Marquee canvas use it. `e2e/fonts.spec.ts` guards this. Remove the PostCSS step once the DS ships its fonts as files.
