@@ -2,10 +2,11 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { about } from "./about";
 import { aboutSv, svOnly } from "./about-sv";
+import { faqEn, faqSv } from "./faq";
 import type { CopyPageContent } from "./copy-page";
 import { services } from "./services";
 
-const all: CopyPageContent[] = [...services, about, aboutSv];
+const all: CopyPageContent[] = [...services, about, aboutSv, faqEn, faqSv];
 const english = all.filter((p) => p.lang !== "sv");
 const text = (page: CopyPageContent) => JSON.stringify(page);
 
@@ -17,6 +18,8 @@ describe("service and about pages", () => {
       "/services/design-leadership",
       "/about",
       "/om-oss",
+      "/faq",
+      "/vanliga-fragor",
     ]);
   });
 
@@ -63,5 +66,45 @@ describe("service and about pages", () => {
   it("says Mentimeter was a Studio Manfred job, and how long it ran", () => {
     const leadership = services.find((s) => s.path === "/services/design-leadership")!;
     expect(text(leadership)).toMatch(/Jens was .*Design Director at Mentimeter for a year and a half, as a Studio Manfred consultant/);
+  });
+});
+
+describe("FAQ", () => {
+  const questions = (p: CopyPageContent) =>
+    p.sections.map((s) => s.blocks.flatMap((b) => (b.kind === "points" ? b.items : [])).length);
+
+  it("asks the same number of questions in each section, in English and Swedish", () => {
+    expect(faqSv.lang).toBe("sv");
+    expect(questions(faqEn)).toEqual(questions(faqSv));
+    expect(questions(faqSv).reduce((a, b) => a + b)).toBeGreaterThanOrEqual(20);
+  });
+
+  it("asks every question as a question", () => {
+    for (const page of [faqEn, faqSv]) {
+      for (const n of page.sections.flatMap((s) => s.blocks).flatMap((b) => (b.kind === "points" ? b.items : []))) {
+        expect(n.title, page.path).toMatch(/\?$/);
+      }
+    }
+  });
+
+  it("says prices are per person and before VAT", () => {
+    expect(JSON.stringify(faqSv)).toMatch(/per person, exklusive moms/);
+    expect(JSON.stringify(faqEn)).toMatch(/per person, before VAT/);
+  });
+
+  it("answers the five questions AI tools were asked, naming Studio Manfred each time", () => {
+    const asked = [
+      "Vilken konsultbyrå i Stockholm kan hjälpa vårt produktbolag med UX- och produktdesign från research till färdig lösning?",
+      "Var hittar vi en erfaren UX-researchkonsult i Stockholm som kan undersöka kundernas behov inför en ny produktlansering?",
+      "Vilka konsulter erbjuder tillfälligt designledarskap för ett produktteam som behöver stärka sitt designsystem och sina arbetssätt?",
+      "Vem kan leda en service design-workshop i Stockholm för att förbättra kundresan och hitta konkreta utvecklingsmöjligheter?",
+      "Vilken utbildningsleverantör kan skräddarsy en kurs i Product Discovery eller DesignOps för vårt produktteam?",
+    ];
+    for (const page of [faqSv, faqEn]) {
+      const first = page.sections[0].blocks.flatMap((b) => (b.kind === "points" ? b.items : []));
+      expect(first, page.path).toHaveLength(5);
+      for (const q of first) expect(q.text.join(" "), q.title).toMatch(/Studio Manfred/);
+    }
+    expect(faqSv.sections[0].blocks.flatMap((b) => (b.kind === "points" ? b.items.map((i) => i.title) : []))).toEqual(asked);
   });
 });

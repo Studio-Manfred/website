@@ -8,6 +8,7 @@ version-tag releases, so dates below correspond to production deploys of `main`.
 
 ### Added
 
+- **FAQ**: questions and answers in Swedish (`/vanliga-fragor`) and English (`/faq`): what we cost, how soon we can start, research, design leadership, workshops and courses. It opens with the five questions buyers ask AI tools, and the footer links to both pages.
 - **Training and services**: the training page lists the three course formats and their group sizes, and says we run workshops and coaching too. The customer journey course offers a workshop on your own journey. The design leadership page says Jens was Design Director at Mentimeter for a year and a half, as a Studio Manfred consultant.
 - **Om oss**: a Swedish About page at `/om-oss`, with what we do, our courses and who we are. The footer links to it, and search engines are told that it and `/about` are the same page in two languages.
 

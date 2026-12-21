@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { Article } from "./articles";
 import { courses } from "./courses";
 import { services } from "./services";
-import { articleData, courseData, organizationData, serviceData } from "./structured-data";
+import { faqEn, faqSv } from "./faq";
+import { articleData, courseData, faqData, organizationData, serviceData } from "./structured-data";
 import { TEAM } from "./team";
 
 const article: Article = {
@@ -75,5 +76,24 @@ describe("serviceData", () => {
       url: "https://studiomanfred.com/services/customer-research",
       provider: { name: "Studio Manfred" },
     });
+  });
+});
+
+describe("faqData", () => {
+  it("lists every question on the page with its answer, as plain text", () => {
+    const data = faqData(faqSv);
+    const questions = faqSv.sections.flatMap((s) => s.blocks).flatMap((b) => (b.kind === "points" ? b.items : []));
+    expect(data["@type"]).toBe("FAQPage");
+    expect(data.inLanguage).toBe("sv");
+    expect(data.mainEntity.map((q) => q.name)).toEqual(questions.map((q) => q.title));
+    for (const q of data.mainEntity) {
+      expect(q["@type"]).toBe("Question");
+      expect(q.acceptedAnswer.text.length).toBeGreaterThan(0);
+      expect(q.acceptedAnswer.text).not.toMatch(/\]\(/);
+    }
+  });
+
+  it("marks the English page as English", () => {
+    expect(faqData(faqEn).inLanguage).toBe("en");
   });
 });

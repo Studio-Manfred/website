@@ -146,6 +146,13 @@ The hero wordmark draws itself, then the headline and the button rise.
 - `/about` and `/om-oss` name each other as translations (`aboutLanguages` in [lib/seo.ts](lib/seo.ts)), in the page head and in the sitemap, with English as `x-default`.
 - The footer links to it as "Om oss på svenska", marked `lang="sv"`.
 
+### FAQ (2026-12-21)
+
+- `/vanliga-fragor` (Swedish) and `/faq` (English) are one content file, [lib/faq.ts](lib/faq.ts), drawn by `CopyPage`: each section is one `points` block, the title is the question. Both pages must ask the same number of questions per section (`lib/services.test.ts`), so change them together.
+- The first section holds the five questions from the NamedMore AI report word for word (Swedish), each answer naming Studio Manfred. Keep them.
+- `faqData()` in [lib/structured-data.ts](lib/structured-data.ts) turns the page into `FAQPage` markup, with links stripped from the answers. `faqLanguages` in `lib/seo.ts` pairs the two pages, like About.
+- Prices and the hourly rate are per person (courses) and before VAT, as Jens confirmed. Do not round them or drop that.
+
 ### Fonts (2026-12-19)
 
 The DS stylesheet holds 12 Host Grotesk files as text (940 KB), which blocked the first paint. `postcss.config.mjs` drops every `@font-face` with a `data:` URL, and `app/layout.tsx` loads the same font with `next/font/google` (downloaded at build time, served from our domain). The font name must stay "Host Grotesk": the DS tokens and the Marquee canvas use it. `e2e/fonts.spec.ts` guards this. Remove the PostCSS step once the DS ships its fonts as files.
