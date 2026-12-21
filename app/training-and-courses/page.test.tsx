@@ -98,7 +98,7 @@ describe("custom training", () => {
     expect(items).toEqual([
       expect.stringMatching(/In-house.*5–20 people/),
       expect.stringMatching(/Open courses.*5–10 people/),
-      expect.stringMatching(/Berghs.*10–20 people/),
+      expect.stringMatching(/Berghs School of Communication.*10–20 people/),
     ]);
   });
 

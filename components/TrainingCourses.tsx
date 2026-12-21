@@ -120,7 +120,7 @@ export function TrainingCourses() {
           >
             <li>In-house at your company, built around your team and your product. 5–20 people.</li>
             <li>Open courses at our place in Stockholm. 5–10 people.</li>
-            <li>At schools, such as Berghs. 10–20 people.</li>
+            <li>At schools, such as Berghs School of Communication. 10–20 people.</li>
           </ul>
           <p
             className="font-light text-white mb-10"

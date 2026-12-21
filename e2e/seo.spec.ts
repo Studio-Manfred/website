@@ -5,7 +5,7 @@ const SITE = "https://studiomanfred.com";
 const pages = [
   "/", "/writing", "/writing/hello-world", "/training-and-courses", "/training-and-courses/designops",
   "/cases", "/cases/example-case", "/cases/ai-activities-triple-diamond", "/group", "/join-us",
-  "/services", "/services/customer-research", "/services/product-ux-service-design", "/services/design-leadership", "/about", "/om-oss", "/privacy-policy",
+  "/services", "/services/customer-research", "/services/product-ux-service-design", "/services/design-leadership", "/about", "/om-oss", "/faq", "/vanliga-fragor", "/privacy-policy",
 ];
 
 test("every public page has its own title, description and canonical", async ({ request }) => {
@@ -38,11 +38,13 @@ test("robots.txt and sitemap.xml are served", async ({ request }) => {
   expect(await sitemap.text()).toContain(`hreflang="sv" href="${SITE}/om-oss"`);
 });
 
-test("About and Om oss point to each other as translations", async ({ request }) => {
-  for (const path of ["/about", "/om-oss"]) {
-    const html = await (await request.get(path)).text();
-    expect(html, path).toContain(`hrefLang="sv" href="${SITE}/om-oss"`);
-    expect(html, path).toContain(`hrefLang="en" href="${SITE}/about"`);
+test("About and Om oss, and the two FAQs, point to each other as translations", async ({ request }) => {
+  for (const [en, sv] of [["/about", "/om-oss"], ["/faq", "/vanliga-fragor"]]) {
+    for (const path of [en, sv]) {
+      const html = await (await request.get(path)).text();
+      expect(html, path).toContain(`hrefLang="sv" href="${SITE}${sv}"`);
+      expect(html, path).toContain(`hrefLang="en" href="${SITE}${en}"`);
+    }
   }
   const sv = await (await request.get("/om-oss")).text();
   expect(sv).toMatch(/<main[^>]*lang="sv"/);
@@ -55,7 +57,7 @@ test("the footer links to the Swedish page, marked as Swedish", async ({ page })
   await expect(link).toHaveAttribute("lang", "sv");
 });
 
-for (const [path, type] of [["/", "Organization"], ["/writing/hello-world", "Article"], ["/training-and-courses/designops", "Course"], ["/services/customer-research", "Service"], ["/about", "Organization"]]) {
+for (const [path, type] of [["/vanliga-fragor", "FAQPage"], ["/faq", "FAQPage"], ["/", "Organization"], ["/writing/hello-world", "Article"], ["/training-and-courses/designops", "Course"], ["/services/customer-research", "Service"], ["/about", "Organization"]]) {
   test(`${path} has ${type} structured data`, async ({ page }) => {
     await page.goto(path);
     const raw = await page.locator('script[type="application/ld+json"]').first().textContent();

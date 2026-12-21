@@ -69,3 +69,23 @@ export function courseData(course: Course) {
     provider: course.provider ? { "@type": "Organization", name: course.provider } : organization,
   };
 }
+
+const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+
+/** Every question on a FAQ page, with its answer as plain text. */
+export function faqData(page: CopyPageContent) {
+  return {
+    ...context,
+    "@type": "FAQPage",
+    inLanguage: page.lang ?? "en",
+    url: `${SITE_URL}${page.path}`,
+    mainEntity: page.sections
+      .flatMap((s) => s.blocks)
+      .flatMap((b) => (b.kind === "points" ? b.items : []))
+      .map(({ title, text }) => ({
+        "@type": "Question",
+        name: title,
+        acceptedAnswer: { "@type": "Answer", text: plain(text.join(" ")) },
+      })),
+  };
+}

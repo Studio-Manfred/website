@@ -68,7 +68,7 @@ export const aboutSv: CopyPageContent = {
           kind: "list",
           items: [
             "Öppna kurser hos oss på Manfred, för 5–10 personer.",
-            "På skolor, till exempel Berghs, för 10–20 personer.",
+            "På skolor, till exempel Berghs School of Communication, för 10–20 personer.",
             "Internt hos er, anpassat efter ert team och er produkt, för 5–20 personer.",
           ],
         },
@@ -219,7 +219,7 @@ export const aboutSv: CopyPageContent = {
   ],
   cta: {
     heading: "Vill ni jobba med oss?",
-    text: "Som kund? Hör av er. Som kollega? [Så är det att jobba här](/join-us).",
+    text: "Som kund? Hör av er, eller läs [vanliga frågor](/vanliga-fragor) först. Som kollega? [Så är det att jobba här](/join-us).",
     label: "Hör av er",
   },
 };

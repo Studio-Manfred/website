@@ -35,6 +35,9 @@ export function absoluteLanguages(languages: Record<string, string>) {
 /** About exists in English and Swedish. */
 export const aboutLanguages = { en: "/about", sv: "/om-oss" };
 
+/** The FAQ exists in English and Swedish. */
+export const faqLanguages = { en: "/faq", sv: "/vanliga-fragor" };
+
 export function courseMetadata(slug: string) {
   const course = courses.find((c) => c.slug === slug);
   if (!course) throw new Error(`courseMetadata: unknown course "${slug}"`);
