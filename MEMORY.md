@@ -2,6 +2,12 @@
 
 Quick-start notes for future sessions. Audit this before editing — recent changes may have invalidated parts of it.
 
+## 2026-12-29 — Search Console review (branch `fix/not-found-on-database-error`)
+- Checked the 43 URLs that Google does not index: redirects, asset files and dead old pages, nothing wrong with the sitemap (39 URLs, all 200 with the right canonical).
+- Fixed: database errors answered 404 on article pages and `/news/<slug>`; `/home` and `/business-design` now redirect.
+- After the deploy: click "Validate fix" on the 404 group in Search Console.
+- Not checked: the 5 "Discovered, not indexed" URLs and the 1 "Duplicate" URL. Their lists were not in the export.
+
 ## 2026-12-19 — Service pages and About (PR #74), search metadata (PR #73)
 - Both are merged and live. The sitemap is submitted in Google Search Console; it rejected article dates without a time zone, fixed in `withTimeZone` (`lib/articles.ts`).
 - Owner follow-ups on the copy: named clients, "When to ping us" and the way of working, and the lines about Moa, Selma and Markus.

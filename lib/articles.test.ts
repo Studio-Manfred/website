@@ -1,4 +1,6 @@
+import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
+import { server } from "../test/msw/server";
 import { articleDescription, articleLang, cleanContent, getArticle, getArticles, stripHtml, withTimeZone } from "./articles";
 
 describe("cleanContent", () => {
@@ -118,6 +120,13 @@ describe("getArticle (against MSW)", () => {
   it("returns null when the slug does not exist", async () => {
     const article = await getArticle("does-not-exist");
     expect(article).toBeNull();
+  });
+
+  it("throws when the database fails, so the page is a 500 and not a 404", async () => {
+    server.use(
+      http.get("*/rest/v1/blog_posts", () => HttpResponse.json({ code: "XX000", message: "boom" }, { status: 500 })),
+    );
+    await expect(getArticle("hello-world")).rejects.toMatchObject({ message: "boom" });
   });
 });
 

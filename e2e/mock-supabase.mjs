@@ -100,6 +100,10 @@ const server = createServer((req, res) => {
 
   if (slugFilter?.startsWith("eq.")) {
     const slug = slugFilter.slice(3);
+    if (slug === "database-error") {
+      json(res, 500, { code: "XX000", message: "mock-supabase: database error" });
+      return;
+    }
     const match = fixture.find((p) => p.slug === slug);
     if (isSingleObject) {
       if (!match) {
