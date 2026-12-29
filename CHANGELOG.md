@@ -14,6 +14,8 @@ version-tag releases, so dates below correspond to production deploys of `main`.
 
 ### Fixed
 
+- **Writing**: when the database does not answer, an article or an old `/news` link shows a server error instead of "not found", so search engines try again and do not drop the page.
+- **Redirects**: the old addresses `/home` and `/business-design` lead to the home page and the Business Design course.
 - **Accessibility**: "Make it rave" on the home page no longer flashes, spins or sends emojis for people who ask their device to reduce motion; they still get the colours. The "Stop the rave" text is a lighter pink, so it stays readable on the dark background.
 
 - **Speed**: pages show up much faster, most of all on a phone. The font is now small separate files; before, 12 whole font files came inside the stylesheet.

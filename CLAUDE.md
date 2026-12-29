@@ -162,6 +162,8 @@ The DS stylesheet holds 12 Host Grotesk files as text (940 KB), which blocked th
 - Every public page sets its metadata with `pageMetadata({ title, description, path })` from [lib/seo.ts](lib/seo.ts); courses use `courseMetadata(slug)`. It sets an absolute canonical, because `manfred-website.vercel.app` serves the same site. Do not put a canonical in `app/layout.tsx`: every page without its own would inherit it.
 - A new static page also goes in the list in [app/sitemap.ts](app/sitemap.ts) and in `e2e/seo.spec.ts`. Courses, open cases and articles are added by themselves. Locked cases, `/evaluation`, `/cv` and `/ai` stay out.
 - [app/robots.ts](app/robots.ts) allows everything. Pages that must not be indexed use a `noindex` tag, not a disallow rule.
+- A failed database call must end in a 500, never in `notFound()`: a 404 tells Google the page is gone. `getArticle()` returns `null` only for a missing row and throws on any other error.
+- Redirects from the old site live in `redirects()` in [next.config.ts](next.config.ts); old `/news/<slug>` links go through `app/news/[slug]/page.tsx`. `/hakan-appelgren`, `/mikael-vemmenby` and `/kundupplevelseblomman` are left as 404s.
 - Structured data: [lib/structured-data.ts](lib/structured-data.ts) + [components/JsonLd.tsx](components/JsonLd.tsx). Only say what the page shows. Set `provider` on a course that someone else holds.
 - The intranet stores no language for articles, so `articleLang()` in `lib/articles.ts` finds Swedish by its common words and sets `lang` on the article.
 - A page that is a client component cannot export metadata. `/training-and-courses` is a server page around [components/TrainingCourses.tsx](components/TrainingCourses.tsx).

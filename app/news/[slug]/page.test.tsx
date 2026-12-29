@@ -95,11 +95,11 @@ describe("/news/[slug] → /writing/<full-slug> redirect", () => {
     expect(navMocks.permanentRedirect).not.toHaveBeenCalled();
   });
 
-  it("calls notFound() when Supabase returns an error", async () => {
-    maybeSingle.mockResolvedValueOnce({ data: null, error: { message: "boom" } });
+  it("throws the error when Supabase fails, so the page is a 500 and not a 404", async () => {
+    maybeSingle.mockResolvedValueOnce({ data: null, error: new Error("boom") });
 
-    await expect(callPage("anything")).rejects.toThrow("__NOTFOUND__");
-    expect(navMocks.notFound).toHaveBeenCalledTimes(1);
+    await expect(callPage("anything")).rejects.toThrow("boom");
+    expect(navMocks.notFound).not.toHaveBeenCalled();
     expect(navMocks.permanentRedirect).not.toHaveBeenCalled();
   });
 

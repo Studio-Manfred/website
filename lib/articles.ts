@@ -52,7 +52,10 @@ export async function getArticle(slug: string): Promise<Article | null> {
     .eq("slug", slug)
     .single();
 
-  if (error) return null;
+  // PGRST116 is "no such row". Any other error must reach the visitor as a 500:
+  // a 404 tells Google the article is gone.
+  if (error?.code === "PGRST116") return null;
+  if (error) throw error;
   return {
     ...data,
     published_at: withTimeZone(data.published_at),

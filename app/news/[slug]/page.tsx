@@ -20,6 +20,8 @@ export default async function NewsSlugRedirect({
     .limit(1)
     .maybeSingle();
 
-  if (error || !data?.slug) notFound();
+  // A 500, not a 404: a 404 tells Google the page is gone.
+  if (error) throw error;
+  if (!data?.slug) notFound();
   permanentRedirect(`/writing/${data.slug}`);
 }

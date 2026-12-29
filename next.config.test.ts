@@ -51,4 +51,16 @@ describe("next.config redirects", () => {
     for (const source of ["/share/triple-diamond-roles-jj0fmd7u.html", "/share/triple-diamond-roles-jj0fmd7u"])
       expect(redirects).toContainEqual({ source, destination: "/cases/ai-activities-triple-diamond", permanent: true });
   });
+
+  it("sends pages of the old site to their new home", async () => {
+    vi.resetModules();
+    const { default: config } = await import("./next.config");
+    const redirects = await config.redirects!();
+    expect(redirects).toContainEqual({ source: "/home", destination: "/", permanent: true });
+    expect(redirects).toContainEqual({
+      source: "/business-design",
+      destination: "/training-and-courses/business-design",
+      permanent: true,
+    });
+  });
 });
